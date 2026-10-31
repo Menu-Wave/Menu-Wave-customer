@@ -3,6 +3,7 @@ import { MapPin, UtensilsCrossed } from "lucide-react";
 import { useEffect } from "react";
 import { MenuPanel } from "./MenuPanel";
 import { CheckoutBar } from "./CheckoutBar";
+import { CallWaiter } from "./CallWaiter";
 import { useCart } from "@/lib/cart-store";
 import { type Restaurant } from "@/lib/supabase";
 
@@ -57,6 +58,7 @@ export function MealBuilder({ restaurant }: { restaurant: Restaurant }) {
       <footer className="px-4 pb-6 pt-12 text-center text-[10px] font-bold uppercase tracking-[.16em] text-slate-400">
         Powered by <span className="text-slate-600">Menu-Wave</span>
       </footer>
+      <CallWaiter restaurant={restaurant} tableNumber={table} />
       <CheckoutBar restaurant={restaurant} />
     </div>
   );
