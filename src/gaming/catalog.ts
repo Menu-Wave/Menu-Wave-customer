@@ -1,8 +1,9 @@
 import type { ComponentType } from "react";
-import { CookingPot, Grid2X2, Play, type LucideIcon } from "lucide-react";
+import { CookingPot, Grid2X2, Play, Zap, type LucideIcon } from "lucide-react";
 import { WordKitchen } from "./WordKitchen";
 import { Snake } from "./Snake";
 import { Memory } from "./Memory";
+import { QuickTap } from "./QuickTap";
 
 type Game = {
   title: string;
@@ -29,5 +30,11 @@ export const games: Game[] = [
     icon: Grid2X2,
     description: "Find the matching pairs on the board.",
     Game: Memory,
+  },
+  {
+    title: "Quick Tap",
+    icon: Zap,
+    description: "Tap each lit tile before it moves.",
+    Game: QuickTap,
   },
 ];
