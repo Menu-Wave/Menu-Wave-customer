@@ -1,0 +1,151 @@
+.arcade {
+  margin: auto;
+  max-width: 52rem;
+  min-height: 100vh;
+  padding: clamp(1rem, 5vw, 3rem);
+  color: #20382c;
+  font-family: system-ui, sans-serif;
+}
+.arcade-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  border-bottom: 1px solid #d7e1d6;
+  padding-bottom: 1rem;
+}
+.arcade-header p {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #3d654e;
+}
+.arcade h1 {
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+.arcade h2 {
+  font-size: 1.8rem;
+  font-weight: 750;
+  margin: 0.5rem 0;
+}
+.arcade-header strong {
+  background: #d9ead6;
+  padding: 0.6rem 0.8rem;
+  border-radius: 0.7rem;
+  white-space: nowrap;
+}
+.arcade-note {
+  color: #4f6255;
+  padding: 1rem 0;
+}
+.arcade-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 0.75rem;
+}
+.arcade button,
+.arcade select {
+  background: #22563e;
+  color: white;
+  border: 1px solid transparent;
+  border-radius: 0.65rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.85rem;
+  font-weight: 650;
+}
+.arcade button:disabled {
+  opacity: 0.55;
+}
+.arcade button:focus-visible,
+.arcade select:focus-visible {
+  outline: 3px solid #bb5516;
+  outline-offset: 3px;
+}
+.arcade button.arcade-card {
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: #20382c;
+  background: #edf3e9;
+  border-color: #d2dfcf;
+  padding: 1.1rem;
+}
+.arcade-card span {
+  flex: 1;
+}
+.arcade-card small {
+  display: block;
+  font-weight: 400;
+}
+.arcade-panel {
+  background: #f2f6ee;
+  border: 1px solid #d6e1d1;
+  border-radius: 1rem;
+  padding: 1rem;
+}
+.arcade-panel p,
+.arcade-panel ul {
+  margin: 0.65rem 0;
+}
+.arcade button.arcade-back {
+  color: #22563e;
+  background: transparent;
+  padding-left: 0;
+}
+.arcade-actions,
+.arcade-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0.8rem 0;
+}
+.arcade-word {
+  font-weight: 750;
+  letter-spacing: 0.08em;
+}
+.arcade-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.35rem;
+  max-width: 19rem;
+  margin: 0.75rem 0;
+}
+.arcade-grid-wide {
+  grid-template-columns: repeat(6, 1fr);
+}
+.arcade-grid button {
+  padding-inline: 0.3rem;
+}
+.arcade-tap {
+  grid-template-columns: repeat(3, 1fr);
+}
+.arcade-tap button {
+  background: #d9e6d8;
+  color: #234634;
+  font-size: 1.5rem;
+}
+.arcade-tap button[data-lit="true"] {
+  background: #22563e;
+  color: white;
+}
+.arcade-snake {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  width: min(100%, 19rem);
+  aspect-ratio: 1;
+  gap: 1px;
+  background: #cadac7;
+}
+.arcade-snake span {
+  display: grid;
+  place-items: center;
+  background: #e8efe6;
+  font-size: clamp(0.55rem, 2.5vw, 1.05rem);
+  line-height: 1;
+}
+.arcade-snake .snake-body {
+  background: #28654a;
+  border-radius: 25%;
+}
