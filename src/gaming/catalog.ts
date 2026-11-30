@@ -1,7 +1,8 @@
 import type { ComponentType } from "react";
-import { CookingPot, Play, type LucideIcon } from "lucide-react";
+import { CookingPot, Grid2X2, Play, type LucideIcon } from "lucide-react";
 import { WordKitchen } from "./WordKitchen";
 import { Snake } from "./Snake";
+import { Memory } from "./Memory";
 
 type Game = {
   title: string;
@@ -16,6 +17,12 @@ export const games: Game[] = [
     icon: CookingPot,
     description: "Build food words from a shared set of letters.",
     Game: WordKitchen,
+  },
+  {
+    title: "Snake",
+    icon: Play,
+    description: "Collect berries and keep your tail out of the way.",
+    Game: Snake,
   },
   {
     title: "Memory Match",
