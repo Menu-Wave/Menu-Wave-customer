@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Bell, CheckCircle2, ChevronRight, Droplets, ReceiptText, Utensils, UserRound, X } from "lucide-react";
-import { supabase, type Restaurant } from "@/lib/supabase";
+import { type Restaurant } from "@/lib/supabase";
 
 type RequestType = "waiter" | "water" | "bill" | "cutlery" | "other";
 const options: Array<{ type: RequestType; label: string; detail: string; icon: typeof Bell }> = [
@@ -23,16 +23,20 @@ export function CallWaiter({ restaurant, tableNumber }: { restaurant: Restaurant
       return;
     }
     setSending(requestType); setError(null); setMessage(null);
-    const { data, error: fnError } = await supabase.functions.invoke("request-service", {
-      body: { restaurantSlug: restaurant.slug, tableNumber: Number(tableNumber), requestType },
-    });
-    setSending(null);
-    if (fnError) {
-      let text = "We couldn't notify the team. Please try again.";
-      try { const body = await fnError.context?.json?.(); if (body?.error) text = body.error; } catch {}
-      setError(text); return;
+    try {
+      const response = await fetch("/_rehearsal/api/request-service", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ restaurantSlug: restaurant.slug, tableNumber: Number(tableNumber), requestType }),
+      });
+      if (!response.ok) throw new Error("Fixture request rejected");
+      setMessage((await response.json()).message);
+    } catch {
+      setError("Synthetic waiter request unavailable. Please try again.");
+      return;
+    } finally {
+      setSending(null);
     }
-    setMessage(data?.message || "Restaurant team notified");
     window.setTimeout(() => { setOpen(false); setMessage(null); }, 1800);
   };
 

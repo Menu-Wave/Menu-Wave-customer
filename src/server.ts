@@ -2,6 +2,7 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+import { rehearsalHeaders, serveFixture } from "./lib/rehearsal-server.mjs";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -39,23 +40,29 @@ async function normalizeCatastrophicSsrResponse(response: Response): Promise<Res
 
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+    const runtimeEnv = typeof process === "undefined" ? {} : process.env;
+    const platformEnv = typeof env === "object" && env !== null ? env : {};
+    const settings = { ...runtimeEnv, ...platformEnv };
+    if (settings.CUSTOMER_REHEARSAL !== "synthetic-only") {
+      return rehearsalHeaders(new Response("Synthetic rehearsal disabled", { status: 404 }));
+    }
     try {
       const pathname = new URL(request.url).pathname;
       if (pathname === "/_menu-wave/pilot" || pathname.startsWith("/_menu-wave/pilot/")) {
         const { handleGamingPilot } = await import("./lib/gaming-pilot.mjs");
-        const runtimeEnv = typeof process === "undefined" ? {} : process.env;
-        const platformEnv = typeof env === "object" && env !== null ? env : {};
-        return await handleGamingPilot(request, { ...runtimeEnv, ...platformEnv });
+        return rehearsalHeaders(await handleGamingPilot(request, settings));
       }
+      const fixture = await serveFixture(request);
+      if (fixture) return rehearsalHeaders(fixture);
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
-      return await normalizeCatastrophicSsrResponse(response);
+      return rehearsalHeaders(await normalizeCatastrophicSsrResponse(response));
     } catch (error) {
       console.error(error);
-      return new Response(renderErrorPage(), {
+      return rehearsalHeaders(new Response(renderErrorPage(), {
         status: 500,
         headers: { "content-type": "text/html; charset=utf-8" },
-      });
+      }));
     }
   },
 };

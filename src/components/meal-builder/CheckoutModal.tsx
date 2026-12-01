@@ -5,9 +5,8 @@ import { useCart, cartTotal } from "@/lib/cart-store";
 import { formatCurrency, type Restaurant } from "@/lib/supabase";
 import { OrderTimeline } from "./OrderTimeline";
 
-const SUPABASE_ANON_KEY = "sb_publishable_6bs0IPax7ctABcDJrcWW5w_3PHfgfvk";
-const CHECKOUT_URL = "https://wxlhhisfexcltjpvcljo.supabase.co/functions/v1/checkout";
-const TRACK_ORDER_URL = "https://wxlhhisfexcltjpvcljo.supabase.co/functions/v1/track-order";
+const CHECKOUT_URL = "/_rehearsal/api/checkout";
+const TRACK_ORDER_URL = "/_rehearsal/api/track-order";
 
 type OrderStage = "new" | "preparing" | "ready" | "done";
 
@@ -73,8 +72,6 @@ export function CheckoutModal({
           method: "POST",
           headers: {
             "Content-Type": "application/json",
-            apikey: SUPABASE_ANON_KEY,
-            Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
           },
           body: JSON.stringify({ token: trackingToken }),
           cache: "no-store",
@@ -135,8 +132,6 @@ export function CheckoutModal({
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          apikey: SUPABASE_ANON_KEY,
-          Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
         },
         body: JSON.stringify({
           restaurantSlug: restaurant.slug,
@@ -209,7 +204,7 @@ export function CheckoutModal({
                 <OrderTimeline status={status} />
                 {status === "new" && (
                   <p className="mt-5 rounded-xl bg-amber-50 px-4 py-3 text-center text-sm font-semibold text-amber-800">
-                    Please proceed to the counter for payment to confirm your order.
+                    Synthetic order received. No payment is due.
                   </p>
                 )}
                 {status === "ready" && (

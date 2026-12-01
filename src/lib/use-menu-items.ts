@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { supabase } from "./supabase";
+import { readFixture } from "./rehearsal-client";
 import { imageForName, type MenuItem } from "./menu-data";
 
 export type Category = {
@@ -35,19 +35,14 @@ export function useCategories(restaurantId: number | null) {
     let cancelled = false;
     setLoading(true);
     (async () => {
-      const { data, error } = await supabase
-        .from("categories")
-        .select("id, name, display_order")
-        .eq("restaurant_id", restaurantId)
-        .order("display_order");
-      if (cancelled) return;
-      if (error) {
-        setError(error.message);
-        setLoading(false);
-        return;
+      try {
+        const data = await readFixture<Category[]>("categories", String(restaurantId));
+        if (!cancelled) setCategories(data);
+      } catch {
+        if (!cancelled) setError("Synthetic categories unavailable");
+      } finally {
+        if (!cancelled) setLoading(false);
       }
-      setCategories((data ?? []) as Category[]);
-      setLoading(false);
     })();
     return () => {
       cancelled = true;
@@ -67,17 +62,17 @@ export function useMenuItems(restaurantId: number | null) {
     let cancelled = false;
     setLoading(true);
     (async () => {
-      const { data, error } = await supabase
-        .from("menu_items")
-        .select("id, name, price, category, emoji, image_url, is_available, description, is_popular, is_new, display_order")
-        .eq("restaurant_id", restaurantId);
-      if (cancelled) return;
-      if (error) {
-        setError(error.message);
-        setLoading(false);
+      let rows: Row[];
+      try {
+        rows = await readFixture<Row[]>("menu", String(restaurantId));
+      } catch {
+        if (!cancelled) {
+          setError("Synthetic menu unavailable");
+          setLoading(false);
+        }
         return;
       }
-      const rows = (data ?? []) as Row[];
+      if (cancelled) return;
       const mapped: MenuItem[] = rows
         .filter((r) => r.is_available !== false && r.name && r.category)
         .map((r) => ({

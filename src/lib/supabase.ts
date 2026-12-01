@@ -1,9 +1,4 @@
-import { createClient } from "@supabase/supabase-js";
-
-const SUPABASE_URL = "https://wxlhhisfexcltjpvcljo.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_6bs0IPax7ctABcDJrcWW5w_3PHfgfvk";
-
-export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+import { readFixture } from "./rehearsal-client";
 
 export interface Restaurant {
   id: number;
@@ -20,14 +15,11 @@ export interface Restaurant {
 // restaurant the way it does for logged-in staff. Every query in this app
 // must explicitly filter by the resolved restaurant_id.
 export async function resolveRestaurant(slug: string): Promise<Restaurant | null> {
-  const { data, error } = await supabase
-    .from("restaurants")
-    .select("id, name, slug, currency, table_count, order_code_prefix, is_active, logo_url")
-    .eq("slug", slug)
-    .eq("is_active", true)
-    .single();
-  if (error || !data) return null;
-  return data as Restaurant;
+  try {
+    return await readFixture<Restaurant>("restaurant", slug);
+  } catch {
+    return null;
+  }
 }
 
 export const formatCurrency = (n: number, currency = "NGN") => {

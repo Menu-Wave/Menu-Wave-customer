@@ -5,8 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/build-gaming-pilot.mjs && vite dev",
-    "build": "node scripts/build-gaming-pilot.mjs && vite build",
-    "build:dev": "node scripts/build-gaming-pilot.mjs && vite build --mode development",
+    "build": "node scripts/build-gaming-pilot.mjs && vite build && node scripts/check-rehearsal-build.mjs",
+    "build:dev": "node scripts/build-gaming-pilot.mjs && vite build --mode development && node scripts/check-rehearsal-build.mjs",
     "preview": "vite preview",
     "lint": "eslint .",
     "format": "prettier --write ."

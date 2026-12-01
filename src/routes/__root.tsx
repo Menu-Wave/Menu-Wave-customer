@@ -116,6 +116,7 @@ function RootShell({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body>
+        <aside className="bg-amber-100 px-3 py-2 text-center text-xs font-bold text-amber-950">Synthetic rehearsal · No real orders, payments or waiter notifications</aside>
         {children}
         <Scripts />
       </body>
