@@ -31,3 +31,7 @@ dist-ssr
 *.sln
 *.sw?
 .env
+
+/src/lib/gaming-pilot-assets.generated.mjs
+
+/.vercel/

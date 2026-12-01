@@ -1,0 +1,7 @@
+{
+  "git": {
+    "deploymentEnabled": {
+      "feature/authorized-gaming-pilot": false
+    }
+  }
+}

@@ -40,6 +40,13 @@ async function normalizeCatastrophicSsrResponse(response: Response): Promise<Res
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
+      const pathname = new URL(request.url).pathname;
+      if (pathname === "/_menu-wave/pilot" || pathname.startsWith("/_menu-wave/pilot/")) {
+        const { handleGamingPilot } = await import("./lib/gaming-pilot.mjs");
+        const runtimeEnv = typeof process === "undefined" ? {} : process.env;
+        const platformEnv = typeof env === "object" && env !== null ? env : {};
+        return await handleGamingPilot(request, { ...runtimeEnv, ...platformEnv });
+      }
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
       return await normalizeCatastrophicSsrResponse(response);

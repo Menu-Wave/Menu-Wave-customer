@@ -1,0 +1,13 @@
+.pilot-notice {
+  background: #19294a;
+  color: #ffe4b1;
+  font: 700 12px/1.4 system-ui, sans-serif;
+  text-align: center;
+  padding: 6px 12px;
+}
+.pilot-closed {
+  color: #f9f2e6;
+  font: 600 16px/1.5 system-ui, sans-serif;
+  padding: 24px;
+  text-align: center;
+}
